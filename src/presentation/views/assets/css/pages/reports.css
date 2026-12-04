@@ -2363,3 +2363,52 @@ body.logout-modal-open {
 .table-responsive::-webkit-scrollbar-thumb:hover {
     background: #986039;
 }
+
+/* ================================
+   PRINT FIX - SALES REPORT TABLES
+================================ */
+
+@media print {
+
+    html,
+    body {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    /* Remove scrolling restrictions when printing */
+    .table-responsive {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        overflow-x: visible !important;
+        overflow-y: visible !important;
+        scrollbar-width: none !important;
+    }
+
+    /* Hide browser scrollbar */
+    .table-responsive::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Allow the entire table to appear */
+    .table-responsive table {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Repeat table headers on succeeding pages */
+    thead {
+        display: table-header-group;
+    }
+
+    tfoot {
+        display: table-footer-group;
+    }
+
+    /* Avoid splitting individual rows when possible */
+    tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+}

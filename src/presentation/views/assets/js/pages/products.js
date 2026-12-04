@@ -348,6 +348,7 @@ const totalProducts = document.getElementById("totalProducts");
 const inStockProducts = document.getElementById("inStockProducts");
 const lowStockProducts = document.getElementById("lowStockProducts");
 const outOfStockProducts = document.getElementById("outOfStockProducts");
+const deactivatedProducts = document.getElementById("deactivatedProducts");
 const displayProductCount = document.getElementById("displayProductCount");
 
 // Search and filters
@@ -389,7 +390,6 @@ const stockReason = document.getElementById("stockReason");
 
 // Inventory Movement History
 const movementProductFilter = document.getElementById("movementProductFilter");
-const refreshMovementHistoryBtn = document.getElementById("refreshMovementHistoryBtn");
 
 const movementCount = document.getElementById("movementCount");
 const movementHistoryTableBody = document.getElementById("movementHistoryTableBody");
@@ -790,47 +790,69 @@ function getStockStatus(stock) {
 }
 
 
+
 /* =========================================================
    10. UPDATE INVENTORY SUMMARY
 ========================================================= */
 
 function updateInventorySummary() {
 
+    // Total includes all existing products, including deactivated.
     const total = products.length;
 
+    // Active products with remaining stock.
+    // Low-stock products are also included here.
     const inStock = products.filter(function (product) {
         return product.status !== "Unavailable" &&
-            getStockStatus(product.stock) === "In Stock";
+            Number(product.stock) > 0;
     }).length;
 
+    // Active products with stock from 1 to LOW_STOCK_LIMIT.
     const lowStock = products.filter(function (product) {
         return product.status !== "Unavailable" &&
-            getStockStatus(product.stock) === "Low Stock";
+            Number(product.stock) > 0 &&
+            Number(product.stock) <= LOW_STOCK_LIMIT;
     }).length;
 
+    // Active products with zero stock.
     const outOfStock = products.filter(function (product) {
         return product.status !== "Unavailable" &&
-            getStockStatus(product.stock) === "Out of Stock";
+            Number(product.stock) === 0;
+    }).length;
+
+    // Products marked as Unavailable.
+    const deactivated = products.filter(function (product) {
+        return product.status === "Unavailable";
     }).length;
 
 
+    // Update Total Products
     if (totalProducts) {
         totalProducts.textContent = total;
     }
 
+    // Update In Stock
     if (inStockProducts) {
         inStockProducts.textContent = inStock;
     }
 
+    // Update Low Stock
     if (lowStockProducts) {
         lowStockProducts.textContent = lowStock;
     }
 
+    // Update Out of Stock
     if (outOfStockProducts) {
         outOfStockProducts.textContent = outOfStock;
     }
 
+    // Update Deactivated
+    if (deactivatedProducts) {
+        deactivatedProducts.textContent = deactivated;
+    }
+
 }
+
 
 
 /* =========================================================
@@ -1292,29 +1314,6 @@ if (movementProductFilter) {
     movementProductFilter.addEventListener("change", function () {
 
         const selectedProduct = movementProductFilter.value;
-
-        const productId = selectedProduct === "all"
-            ? null
-            : selectedProduct;
-
-        loadInventoryMovements(productId);
-
-    });
-
-}
-
-
-/* ---------------------------------------------------------
-   REFRESH HISTORY BUTTON
---------------------------------------------------------- */
-
-if (refreshMovementHistoryBtn) {
-
-    refreshMovementHistoryBtn.addEventListener("click", function () {
-
-        const selectedProduct = movementProductFilter
-            ? movementProductFilter.value
-            : "all";
 
         const productId = selectedProduct === "all"
             ? null

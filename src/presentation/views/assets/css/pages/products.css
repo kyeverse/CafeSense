@@ -1013,13 +1013,14 @@ select:focus-visible {
 }
 
 
+
 /* =========================================================
    10. INVENTORY SUMMARY CARDS
 ========================================================= */
 
 .inventory-summary {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 
     gap: 18px;
     margin-bottom: 30px;
@@ -1057,7 +1058,8 @@ select:focus-visible {
 .total-icon,
 .instock-icon,
 .lowstock-icon,
-.outstock-icon {
+.outstock-icon,
+.deactivated-icon {
     background: #f2e7dc;
     color: #a66c3e;
 }
@@ -1087,6 +1089,7 @@ select:focus-visible {
     color: var(--text-light);
     font-size: 10px;
 }
+
 
 
 /* =========================================================

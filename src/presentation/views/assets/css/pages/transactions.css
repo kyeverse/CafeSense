@@ -3276,3 +3276,15 @@ body.logout-modal-open {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Hide only the outer webpage scrollbar */
+html,
+body {
+    overflow: hidden !important;
+}
+
+/* Keep the existing internal system scrollbars */
+.product-panel,
+.order-panel {
+    overflow-y: auto;
+}

@@ -685,3 +685,14 @@ a:focus-visible {
         margin: auto 0;
     }
 }
+
+/* Registration Notice */
+
+.registration-note {
+    margin: 14px 0 0;
+    color: #EAC9A6;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    opacity: 0.85;
+}

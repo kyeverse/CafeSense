@@ -468,22 +468,89 @@ if (loginForm) {
    7. REGISTRATION FUNCTION
 ========================================= */
 
+
 if (registerForm) {
 
-    registerForm.addEventListener("submit", function(event) {
+    registerForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
-
         clearMessage(registerMessage);
 
-        showMessage(
-            registerMessage,
-            "Account registration is currently managed by the CaféSense administrator."
-        );
+        const fullName = document.getElementById("fullname")?.value.trim();
+        const username = document.getElementById("new-username")?.value.trim();
+        const email = document.getElementById("email")?.value.trim();
+        const password = document.getElementById("new-password")?.value;
+        const confirmPassword = document.getElementById("confirm-password")?.value;
+
+        if (!fullName || !username || !email || !password || !confirmPassword) {
+            showMessage(registerMessage, "Please complete all required fields.");
+            return;
+        }
+
+        if (password.length < 8) {
+            showMessage(registerMessage, "Password must contain at least 8 characters.");
+            return;
+        }
+
+        if (password !== confirmPassword) {
+            showMessage(registerMessage, "Password and confirmation password do not match.");
+            return;
+        }
+
+        const submitButton = registerForm.querySelector('button[type="submit"]');
+
+        if (submitButton) {
+            submitButton.disabled = true;
+        }
+
+        try {
+
+            const response = await apiClient.post("/auth/register", {
+                fullName,
+                username,
+                email,
+                password,
+                confirmPassword
+            });
+
+            if (!response.success) {
+                throw new Error(
+                    response.message || "Unable to create account."
+                );
+            }
+
+            registerForm.reset();
+            showLoginForm();
+
+            showMessage(
+                loginMessage,
+                "Account created successfully. You can now log in.",
+                "success"
+            );
+
+        } catch (error) {
+
+            console.error("Registration failed:", error);
+
+            showMessage(
+                registerMessage,
+                error.message === "Failed to fetch"
+                    ? "Unable to connect to the server. Please try again."
+                    : error.message
+            );
+
+        } finally {
+
+            if (submitButton) {
+                submitButton.disabled = false;
+            }
+
+        }
 
     });
 
 }
+
 
 
 /* =========================================

@@ -396,89 +396,77 @@
             </div>
 
 
+
             <!-- INVENTORY SUMMARY CARDS -->
             <div class="inventory-summary">
 
                 <!-- TOTAL PRODUCTS -->
                 <div class="summary-card">
-
                     <div class="summary-icon total-icon">
                         <i class="fa-solid fa-boxes-stacked"></i>
                     </div>
 
                     <div class="summary-info">
-
                         <span>Total Products</span>
-
                         <h3 id="totalProducts">0</h3>
-
-                        <small>Registered products</small>
-
+                        <small>All registered products</small>
                     </div>
-
                 </div>
-
 
                 <!-- IN STOCK -->
                 <div class="summary-card">
-
                     <div class="summary-icon instock-icon">
                         <i class="fa-solid fa-circle-check"></i>
                     </div>
 
                     <div class="summary-info">
-
                         <span>In Stock</span>
-
                         <h3 id="inStockProducts">0</h3>
-
-                        <small>Available products</small>
-
+                        <small>Active products with available stock</small>
                     </div>
-
                 </div>
-
 
                 <!-- LOW STOCK -->
                 <div class="summary-card">
-
                     <div class="summary-icon lowstock-icon">
                         <i class="fa-solid fa-triangle-exclamation"></i>
                     </div>
 
                     <div class="summary-info">
-
                         <span>Low Stock</span>
-
                         <h3 id="lowStockProducts">0</h3>
-
-                        <small>Products needing restock</small>
-
+                        <small>Products needing restock (1–10 units)</small>
                     </div>
-
                 </div>
-
 
                 <!-- OUT OF STOCK -->
                 <div class="summary-card">
-
                     <div class="summary-icon outstock-icon">
                         <i class="fa-solid fa-circle-xmark"></i>
                     </div>
 
                     <div class="summary-info">
-
                         <span>Out of Stock</span>
-
                         <h3 id="outOfStockProducts">0</h3>
+                        <small>Active products with zero stock</small>
+                    </div>
+                </div>
 
-                        <small>Unavailable products</small>
-
+                <!-- DEACTIVATED -->
+                <div class="summary-card">
+                    <div class="summary-icon deactivated-icon">
+                        <i class="fa-solid fa-box-archive"></i>
                     </div>
 
+                    <div class="summary-info">
+                        <span>Deactivated</span>
+                        <h3 id="deactivatedProducts">0</h3>
+                        <small>Unavailable products</small>
+                    </div>
                 </div>
 
             </div>
+
 
 
             <!-- PRODUCT MANAGEMENT SECTION -->
@@ -649,7 +637,7 @@
                 </div>
 
 
-                <!-- FILTER AND REFRESH -->
+                <!-- INVENTORY HISTORY FILTER -->
                 <div class="inventory-toolbar movement-history-toolbar">
 
                     <div class="filter-group">
@@ -659,22 +647,10 @@
                         </label>
 
                         <select id="movementProductFilter">
-
                             <option value="all">All Products</option>
-
                         </select>
 
                     </div>
-
-                    <button
-                        type="button"
-                        class="secondary-btn"
-                        id="refreshMovementHistoryBtn">
-
-                        <i class="fa-solid fa-rotate"></i>
-                        Refresh History
-
-                    </button>
 
                 </div>
 

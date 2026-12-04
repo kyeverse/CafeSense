@@ -1,12 +1,49 @@
 
 const authService = require('../../business/services/authService');
+const userService = require('../../business/services/userService');
 const ApiResponse = require('../../config/utils/apiResponse');
 
-/**
- * Authentication Controller (Layer 1: Presentation Layer)
- * Handles HTTP requests and responses for authentication.
- */
 class AuthController {
+
+    // POST /auth/register
+    async register(req, res, next) {
+        try {
+            const {
+                fullName,
+                username,
+                email,
+                password,
+                confirmPassword
+            } = req.body;
+
+            if (password !== confirmPassword) {
+                return ApiResponse.error(
+                    res,
+                    'Password and confirmation password do not match.',
+                    400
+                );
+            }
+
+            // All public registrations receive Staff access.
+            const newUser = await userService.createUser({
+                fullName,
+                username,
+                email,
+                password,
+                role: 'Staff'
+            });
+
+            return ApiResponse.success(
+                res,
+                { user: newUser },
+                'Account created successfully. You can now log in.',
+                201
+            );
+
+        } catch (error) {
+            next(error);
+        }
+    }
 
     // POST /auth/login
     async login(req, res, next) {
@@ -18,7 +55,6 @@ class AuthController {
                 password
             );
 
-            // Store JWT in an HTTP-only cookie
             res.cookie('cafeSenseToken', token, {
                 httpOnly: true,
                 secure: process.env.NODE_ENV === 'production',

@@ -6,12 +6,17 @@ const authMiddleware = require('../../config/middlewares/authMiddleware');
 
 const router = express.Router();
 
+// Public account registration
+router.post('/register', (req, res, next) => {
+    authController.register(req, res, next);
+});
+
 // Login
 router.post('/login', (req, res, next) => {
     authController.login(req, res, next);
 });
 
-// Reset password (public route)
+// Reset password
 router.post('/reset-password', (req, res, next) => {
     authController.resetPassword(req, res, next);
 });

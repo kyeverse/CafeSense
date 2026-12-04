@@ -779,17 +779,22 @@ function getProductIcon(product) {
             ? productSearch.value.toLowerCase().trim()
             : "";
 
+        
         const filteredProducts = products.filter(product => {
 
-            const matchesSearch =
-                product.name.toLowerCase().includes(searchTerm);
+        
+        const isAvailable = product.status === "Available";
 
-            const matchesCategory =
-                selectedCategory === "All" ||
-                product.category === selectedCategory;
+        const matchesSearch =
+            product.name.toLowerCase().includes(searchTerm);
 
-            return matchesSearch && matchesCategory;
-        });
+        const matchesCategory =
+            selectedCategory === "All" ||
+            product.category === selectedCategory;
+
+        return isAvailable && matchesSearch && matchesCategory;
+    });
+
 
         if (productCount) {
             productCount.textContent = `${filteredProducts.length} Products`;
