@@ -1,6 +1,6 @@
 
 class ApiClient {
-    constructor(baseURL = 'http://localhost:5000/api/v1') {
+    constructor(baseURL = '/api/v1') {
         this.baseURL = baseURL;
     }
 
